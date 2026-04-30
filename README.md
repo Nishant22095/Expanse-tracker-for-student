@@ -1,4 +1,4 @@
-# 💰 SpendSmart — Student Expense Tracker
+# 💰 Expense Tracker for students
 **Full-Stack: Spring Boot (Java) + HTML/CSS/JS**
 
 ---
