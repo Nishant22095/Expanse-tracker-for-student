@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SpendSmart – Student Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body class="auth-page">
+
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="auth-container">
+
+    <!-- Hero Side -->
+    <div class="auth-hero">
+      <div class="hero-inner">
+        <div class="brand-mark">
+          <div class="brand-icon-wrap">💰</div>
+          <span class="brand-title">Expanse tracker for student</span>
+        </div>
+        <h1 class="hero-headline">Track Every<br/><em>Rupee.</em><br/>Save More.</h1>
+        <p class="hero-sub">The smartest expense tracker built for college students. Budget, track, and grow your savings — effortlessly.</p>
+        <div class="hero-stats">
+          <div class="hstat"><span class="hstat-num">100%</span><span class="hstat-lbl">Free</span></div>
+          <div class="hdivider"></div>
+          <div class="hstat"><span class="hstat-num">∞</span><span class="hstat-lbl">Transactions</span></div>
+          <div class="hdivider"></div>
+          <div class="hstat"><span class="hstat-num">14+</span><span class="hstat-lbl">Categories</span></div>
+        </div>
+        <div class="hero-features">
+          <div class="hfeature">✦ Real-time balance calculation</div>
+          <div class="hfeature">✦ Visual expense summaries</div>
+          <div class="hfeature">✦ Budget goal tracking</div>
+          <div class="hfeature">✦ Monthly trend analysis</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Card -->
+    <div class="auth-card-wrap">
+      <div class="auth-card" id="auth-card">
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+          <button class="auth-tab" id="tab-reg" onclick="switchTab('register')">Register</button>
+          <div class="tab-ink" id="tab-ink"></div>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="panel-login" class="auth-panel active">
+          <p class="panel-sub">Welcome back! Enter your credentials.</p>
+          <div class="field-group">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <span class="iicon">✉</span>
+              <input type="email" id="l-email" placeholder="you@university.edu" autocomplete="email"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <span class="iicon">🔒</span>
+              <input type="password" id="l-pass" placeholder="Your password"/>
+              <button class="eye-btn" onclick="toggleEye('l-pass',this)">👁</button>
+            </div>
+          </div>
+          <div class="form-msg" id="l-msg"></div>
+          <button class="btn-auth" id="l-btn" onclick="handleLogin()">
+            <span>Sign In</span><span class="btn-arr">→</span>
+          </button>
+          <p class="demo-note">Demo: <code>demo@uni.edu</code> / <code>demo123</code></p>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="panel-reg" class="auth-panel">
+          <p class="panel-sub">Create your free account today.</p>
+          <div class="field-group">
+            <label>Full Name</label>
+            <div class="input-wrap">
+              <span class="iicon">👤</span>
+              <input type="text" id="r-name" placeholder="Rahul Sharma"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <span class="iicon">✉</span>
+              <input type="email" id="r-email" placeholder="you@university.edu"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>College / University</label>
+            <div class="input-wrap">
+              <span class="iicon">🏛</span>
+              <input type="text" id="r-college" placeholder="IIT Delhi (optional)"/>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Password</label>
+              <div class="input-wrap">
+                <span class="iicon">🔒</span>
+                <input type="password" id="r-pass" placeholder="Min 6 chars"/>
+                <button class="eye-btn" onclick="toggleEye('r-pass',this)">👁</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Confirm</label>
+              <div class="input-wrap">
+                <span class="iicon">🔒</span>
+                <input type="password" id="r-pass2" placeholder="Repeat"/>
+              </div>
+            </div>
+          </div>
+          <div class="form-msg" id="r-msg"></div>
+          <button class="btn-auth" id="r-btn" onclick="handleRegister()">
+            <span>Create Account</span><span class="btn-arr">→</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- API config -->
+  <script>
+    const API_BASE = 'http://localhost:8080/api';
+  </script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

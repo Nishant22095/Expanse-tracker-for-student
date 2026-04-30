@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – SpendSmart</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-header">
+      <div class="sb-brand">
+        <div class="sb-icon">💰</div>
+        <span class="sb-title">SpendSmart</span>
+      </div>
+      <button class="sb-close" onclick="closeSidebar()">✕</button>
+    </div>
+
+    <nav class="sb-nav">
+      <a class="nav-link active" data-page="overview"  onclick="showPage('overview',this)"><span>📊</span>Overview</a>
+      <a class="nav-link"        data-page="add"        onclick="showPage('add',this)"><span>➕</span>Add Transaction</a>
+      <a class="nav-link"        data-page="history"    onclick="showPage('history',this)"><span>📋</span>History</a>
+      <a class="nav-link"        data-page="summary"    onclick="showPage('summary',this)"><span>📈</span>Summary</a>
+      <a class="nav-link"        data-page="budget"     onclick="showPage('budget',this)"><span>🎯</span>Budget Goals</a>
+    </nav>
+
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-av">?</div>
+        <div class="sb-userinfo">
+          <span class="sb-name" id="sb-name">Loading…</span>
+          <span class="sb-email" id="sb-email">…</span>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logout()">⎋ Logout</button>
+    </div>
+  </aside>
+
+  <div class="sb-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+
+  <!-- ===================== MAIN ===================== -->
+  <div class="main-wrap">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-l">
+        <button class="hamburger" onclick="openSidebar()">
+          <span></span><span></span><span></span>
+        </button>
+        <h2 class="pg-title" id="pg-title">Overview</h2>
+      </div>
+      <div class="topbar-r">
+        <div class="period-tabs" id="period-tabs">
+          <button class="pd-btn active" onclick="setPeriod('all',this)">All</button>
+          <button class="pd-btn" onclick="setPeriod('month',this)">Month</button>
+          <button class="pd-btn" onclick="setPeriod('week',this)">Week</button>
+        </div>
+        <div class="topbar-av" id="top-av">?</div>
+      </div>
+    </header>
+
+    <!-- ===================== PAGES ===================== -->
+    <main class="main-content">
+
+      <!-- OVERVIEW -->
+      <section class="page active" id="pg-overview">
+        <div class="balance-hero">
+          <div class="bh-inner">
+            <p class="bh-label">Total Balance</p>
+            <h1 class="bh-amount" id="bh-amount">₹0</h1>
+            <p class="bh-sub" id="bh-sub">Calculating…</p>
+          </div>
+          <div class="bh-glow"></div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card sc-income">
+            <div class="sc-icon">↑</div>
+            <div class="sc-body">
+              <span class="sc-lbl">Total Income</span>
+              <span class="sc-val" id="sc-income">₹0</span>
+              <span class="sc-meta" id="sc-income-meta"></span>
+            </div>
+          </div>
+          <div class="stat-card sc-expense">
+            <div class="sc-icon">↓</div>
+            <div class="sc-body">
+              <span class="sc-lbl">Total Spent</span>
+              <span class="sc-val" id="sc-expense">₹0</span>
+              <span class="sc-meta" id="sc-expense-meta"></span>
+            </div>
+          </div>
+          <div class="stat-card sc-save">
+            <div class="sc-icon">🏦</div>
+            <div class="sc-body">
+              <span class="sc-lbl">Saved</span>
+              <span class="sc-val" id="sc-save">₹0</span>
+              <span class="sc-meta" id="sc-save-meta"></span>
+            </div>
+          </div>
+          <div class="stat-card sc-tx">
+            <div class="sc-icon">#</div>
+            <div class="sc-body">
+              <span class="sc-lbl">Transactions</span>
+              <span class="sc-val" id="sc-tx">0</span>
+              <span class="sc-meta">total entries</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3 class="chart-title">Spending Ratio</h3>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 120 120" class="donut-svg">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#1e2333" stroke-width="16"/>
+                <circle cx="60" cy="60" r="48" fill="none" stroke="url(#dg-inc)" stroke-width="16"
+                  stroke-dasharray="0 301.6" stroke-linecap="round"
+                  transform="rotate(-90 60 60)" id="donut-inc"/>
+                <circle cx="60" cy="60" r="48" fill="none" stroke="url(#dg-exp)" stroke-width="16"
+                  stroke-dasharray="0 301.6" stroke-linecap="round"
+                  transform="rotate(-90 60 60)" id="donut-exp"/>
+                <defs>
+                  <linearGradient id="dg-inc" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#34d399"/>
+                  </linearGradient>
+                  <linearGradient id="dg-exp" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#fb923c"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="donut-center">
+                <span class="donut-pct" id="donut-pct">0%</span>
+                <span class="donut-lbl">spent</span>
+              </div>
+            </div>
+            <div class="donut-legend" id="donut-legend"></div>
+          </div>
+
+          <div class="chart-card chart-wide">
+            <h3 class="chart-title">Daily Spending — Last 7 Days</h3>
+            <div class="bar-chart" id="bar-chart"></div>
+          </div>
+        </div>
+
+        <div class="sec-header">
+          <h3 class="sec-title">Recent Transactions</h3>
+          <button class="link-btn" onclick="showPage('history',document.querySelector('[data-page=history]'))">View All →</button>
+        </div>
+        <div class="tx-list" id="ov-txlist">
+          <div class="loading-pulse">Loading transactions…</div>
+        </div>
+      </section>
+
+      <!-- ADD TRANSACTION -->
+      <section class="page" id="pg-add">
+        <div class="add-layout">
+          <div class="add-main">
+            <div class="type-switcher">
+              <button class="type-btn active-inc" id="tbtn-income" onclick="setTxType('INCOME')">
+                <span class="type-icon">↑</span> Income
+              </button>
+              <button class="type-btn" id="tbtn-expense" onclick="setTxType('EXPENSE')">
+                <span class="type-icon">↓</span> Expense
+              </button>
+            </div>
+
+            <div class="form-card">
+              <div class="form-row">
+                <div class="field-group">
+                  <label>Description *</label>
+                  <div class="input-wrap">
+                    <span class="iicon">📝</span>
+                    <input type="text" id="a-desc" placeholder="e.g. Monthly Allowance"/>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label>Amount (₹) *</label>
+                  <div class="input-wrap">
+                    <span class="iicon">₹</span>
+                    <input type="number" id="a-amount" placeholder="0.00" min="0.01" step="0.01"/>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field-group">
+                  <label>Category *</label>
+                  <div class="input-wrap">
+                    <span class="iicon">🏷</span>
+                    <select id="a-cat"><option value="">Select category</option></select>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label>Date *</label>
+                  <div class="input-wrap">
+                    <span class="iicon">📅</span>
+                    <input type="date" id="a-date"/>
+                  </div>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Note (optional)</label>
+                <div class="input-wrap">
+                  <span class="iicon">💬</span>
+                  <input type="text" id="a-note" placeholder="Additional details…"/>
+                </div>
+              </div>
+              <div class="form-msg" id="add-msg"></div>
+              <button class="btn-submit" id="btn-add" onclick="submitTransaction()">
+                <span id="add-btn-txt">Add Transaction</span><span class="btn-arr">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="add-side">
+            <div class="tip-card">
+              <h4>💡 Budget Tip</h4>
+              <p id="tip-text">Track every expense to understand your spending patterns better.</p>
+            </div>
+            <div class="recent-card">
+              <h4>Recently Added</h4>
+              <div class="tx-list" id="recent-txlist"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="page" id="pg-history">
+        <div class="hist-controls">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="hist-search" placeholder="Search transactions…" oninput="renderHistory()"/>
+          </div>
+          <div class="filter-bar">
+            <select id="hist-type" onchange="renderHistory()">
+              <option value="all">All Types</option>
+              <option value="INCOME">Income</option>
+              <option value="EXPENSE">Expense</option>
+            </select>
+            <select id="hist-cat" onchange="renderHistory()">
+              <option value="all">All Categories</option>
+            </select>
+            <select id="hist-sort" onchange="renderHistory()">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="highest">Highest Amount</option>
+              <option value="lowest">Lowest Amount</option>
+            </select>
+          </div>
+        </div>
+        <div class="hist-summary" id="hist-summary"></div>
+        <div class="tx-list" id="hist-txlist"></div>
+        <div class="pagination" id="pagination"></div>
+      </section>
+
+      <!-- SUMMARY -->
+      <section class="page" id="pg-summary">
+        <div class="summary-grid">
+          <div class="chart-card full">
+            <h3 class="chart-title">Expense by Category</h3>
+            <div id="cat-breakdown"></div>
+          </div>
+          <div class="chart-card full">
+            <h3 class="chart-title">Monthly Income vs Expense (Last 6 Months)</h3>
+            <div id="monthly-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUDGET GOALS -->
+      <section class="page" id="pg-budget">
+        <div class="budget-layout">
+          <div class="budget-form-card">
+            <h3>Set Monthly Budget</h3>
+            <div class="form-row">
+              <div class="field-group">
+                <label>Expense Category</label>
+                <div class="input-wrap">
+                  <span class="iicon">🏷</span>
+                  <select id="bg-cat"></select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Monthly Limit (₹)</label>
+                <div class="input-wrap">
+                  <span class="iicon">₹</span>
+                  <input type="number" id="bg-limit" placeholder="e.g. 2000"/>
+                </div>
+              </div>
+            </div>
+            <button class="btn-submit" style="max-width:220px" onclick="saveBudget()">
+              <span>Save Goal</span><span class="btn-arr">→</span>
+            </button>
+          </div>
+          <div id="budget-list"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal-box">
+      <p class="modal-msg" id="modal-msg">Are you sure?</p>
+      <div class="modal-actions">
+        <button class="mbtn mbtn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="mbtn mbtn-confirm" id="mbtn-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:8080/api';
+  </script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
